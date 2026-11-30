@@ -37,6 +37,9 @@ from app.agents.email_generation_agent import generate_professor_email
 BASE_DIR = Path(__file__).resolve().parent
 
 load_dotenv(BASE_DIR / ".env")
+for key in ["GROQ_API_KEY", "TAVILY_API_KEY"]:
+    if key not in os.environ and key in st.secrets:
+        os.environ[key] = str(st.secrets[key])
 
 GMAIL_SCOPES = [
     "https://www.googleapis.com/auth/gmail.compose"
